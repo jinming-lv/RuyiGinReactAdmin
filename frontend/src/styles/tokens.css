@@ -1,0 +1,86 @@
+/* ============================================================
+   如意国风科技蓝 2.0 — 设计令牌 (Design Tokens)
+   融合中式典雅(留白/印章红/云纹) 与 现代科技蓝(极光渐变/玻璃态)
+   ============================================================ */
+:root {
+  /* —— 空间基准（布局固定，不可擅自变更）—— */
+  --header-h: 62px;
+  --sidebar-w: 232px;
+
+  /* —— 底色层级（藏蓝深渊）—— */
+  --c-bg-0: #060d1f;
+  --c-bg-1: #0a1a3a;
+  --c-bg-2: #0e2552;
+
+  /* —— 科技蓝主色系 —— */
+  --c-royal: #0a2a6b;
+  --c-blue: #0066cc;
+  --c-azure: #00c2ff;
+  --c-sky: #38bdf8;
+  --c-jade: #00e0c6;
+  --c-violet: #7c5cff;
+
+  /* —— 国风点缀（克制使用）—— */
+  --c-seal: #ff5a4d;   /* 印章红 */
+  --c-gold: #ffd479;   /* 描金 */
+
+  /* —— 文字（暗底）—— */
+  --t-1: #eaf2ff;
+  --t-2: #a8bfe0;
+  --t-3: #6b82a8;
+
+  /* —— 玻璃态（偏蓝调玻璃）—— */
+  --glass: rgba(255, 255, 255, 0.055);
+  --glass-strong: rgba(255, 255, 255, 0.10);
+  --glass-blue: rgba(13, 52, 110, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-border-blue: rgba(0, 194, 255, 0.22);
+  --glass-blur: 22px;
+  --glass-shadow: 0 10px 34px rgba(2, 8, 23, 0.45),
+                 inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  /* —— 光晕 —— */
+  --glow-azure: 0 0 22px rgba(0, 194, 255, 0.35);
+  --glow-violet: 0 0 22px rgba(124, 92, 255, 0.30);
+
+  /* —— 渐变组 —— */
+  --grad-brand: linear-gradient(135deg, #0a2a6b 0%, #0066cc 55%, #00c2ff 100%);
+  --grad-brand-soft: linear-gradient(135deg, rgba(10,42,107,.9), rgba(0,102,204,.75));
+  --grad-text: linear-gradient(100deg, #eaf6ff 0%, #9fd8ff 45%, #00c2ff 100%);
+
+  --radius: 16px;
+  --radius-sm: 11px;
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+               "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  color: var(--t-1);
+  background: var(--c-bg-0);
+  overflow: hidden;                 /* 关键：无页面级滚动 */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root { width: 100vw; height: 100vh; overflow: hidden; }
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+::selection { background: rgba(0, 194, 255, 0.30); color: #fff; }
+
+/* 滚动条（仅内容区出现，细窄科技风） */
+.scroll-area { scrollbar-width: thin; scrollbar-color: rgba(0,194,255,.4) transparent; }
+.scroll-area::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-area::-webkit-scrollbar-track { background: transparent; }
+.scroll-area::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(0,194,255,.5), rgba(124,92,255,.5));
+  border-radius: 99px;
+}
+.scroll-area::-webkit-scrollbar-thumb:hover { background: rgba(0,194,255,.75); }

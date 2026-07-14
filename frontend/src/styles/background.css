@@ -1,0 +1,75 @@
+/* ============================================================
+   动态极光 / Mesh 渐变背景（纯 CSS，无依赖）
+   多层 radial-gradient 叠加 + 缓慢漂移，营造国风科技蓝氛围
+   ============================================================ */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 700px at 12% -8%, rgba(0, 102, 204, 0.40), transparent 60%),
+    radial-gradient(1000px 620px at 88% 8%, rgba(124, 92, 255, 0.26), transparent 58%),
+    radial-gradient(900px 700px at 50% 120%, rgba(0, 224, 198, 0.22), transparent 60%),
+    linear-gradient(160deg, #060d1f 0%, #0a1a3a 48%, #0e2552 100%);
+}
+
+/* 漂浮光斑 */
+.aurora-bg::before,
+.aurora-bg::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.aurora-bg::before {
+  width: 46vw; height: 46vw;
+  left: -8vw; top: -10vw;
+  background: radial-gradient(circle, rgba(0, 194, 255, 0.55), transparent 65%);
+  animation: drift1 22s var(--ease) infinite alternate;
+}
+.aurora-bg::after {
+  width: 40vw; height: 40vw;
+  right: -6vw; bottom: -12vw;
+  background: radial-gradient(circle, rgba(124, 92, 255, 0.45), transparent 65%);
+  animation: drift2 27s var(--ease) infinite alternate;
+}
+
+@keyframes drift1 {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(6vw, 4vh) scale(1.12); }
+}
+@keyframes drift2 {
+  0%   { transform: translate(0, 0) scale(1.05); }
+  100% { transform: translate(-5vw, -3vh) scale(1); }
+}
+
+/* 细网格（科技底纹，极淡） */
+.aurora-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(120, 170, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 170, 255, 0.045) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 78%);
+}
+
+/* 顶部一抹印章红光晕（国风克制点缀） */
+.aurora-seal {
+  position: fixed;
+  top: 0; right: 0;
+  width: 38vw; height: 38vw;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at top right, rgba(255, 90, 77, 0.10), transparent 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-bg::before, .aurora-bg::after { animation: none; }
+}
