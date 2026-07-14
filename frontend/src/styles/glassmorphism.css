@@ -1,0 +1,136 @@
+/* ============================================================
+   如意国风科技蓝 · 后台玻璃态设计规范 (Glassmorphism)
+   技术栈: React + Vite + Ant Design v6 | 纯 CSS 变量, 可直接 import
+   布局: 顶栏 60px(满宽) + 左栏 220px(满高) + 内容区自适应, 严格 100vw×100vh
+   ============================================================ */
+
+:root {
+  /* —— 国风科技蓝配色 —— */
+  --ry-navy: #001f3f;       /* 深蓝侧栏底 */
+  --ry-blue: #0066cc;       /* 主蓝 */
+  --ry-blue-light: #e6f2ff; /* 浅蓝背景 */
+  --ry-seal: #c1272d;       /* 印章红点缀 */
+  --ry-ink: #0a2540;        /* 水墨深 */
+
+  /* —— 玻璃背景(偏蓝调, 非纯白) —— */
+  --glass-top: rgba(230, 242, 255, 0.42);     /* 顶栏: 浅蓝玻璃 */
+  --glass-top-strong: rgba(230, 242, 255, 0.62);
+  --glass-card: rgba(255, 255, 255, 0.46);    /* 卡片: 微蓝白玻璃 */
+  --glass-card-strong: rgba(255, 255, 255, 0.66);
+  --glass-side: linear-gradient(180deg, rgba(0, 31, 63, 0.82), rgba(0, 51, 102, 0.72));
+  --glass-side-solid: #00254d;                /* 不支持时的回退 */
+
+  /* —— 边框高光(1px 半透明白 + 内发光) —— */
+  --glass-border: 1px solid rgba(255, 255, 255, 0.55);
+  --glass-border-soft: 1px solid rgba(255, 255, 255, 0.32);
+  --glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  /* —— 多层阴影: 接触阴影 + 环境阴影 —— */
+  --glass-shadow:
+    0 1px 2px rgba(0, 31, 63, 0.10),
+    0 8px 24px rgba(0, 31, 63, 0.14),
+    0 2px 8px rgba(0, 102, 204, 0.08);
+  --glass-shadow-side:
+    4px 0 24px rgba(0, 31, 63, 0.28),
+    inset -1px 0 0 rgba(255, 255, 255, 0.08);
+
+  /* —— 模糊/饱和取值 —— */
+  --blur-top: 16px;
+  --blur-card: 12px;
+  --blur-side: 22px;
+  --sat: 160%;
+}
+
+/* 基础: 强制外壳占满视口, 防止滚动穿透 */
+.ry-app {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(0, 102, 204, 0.10), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgba(0, 31, 63, 0.08), transparent 55%),
+    var(--ry-blue-light);
+  font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ry-ink);
+}
+
+/* ===== 1) 玻璃态顶部导航栏 (60px 满宽) ===== */
+.ry-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 60px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  background: var(--glass-top);
+  -webkit-backdrop-filter: blur(var(--blur-top)) saturate(var(--sat));
+  backdrop-filter: blur(var(--blur-top)) saturate(var(--sat));
+  border-bottom: var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-inner-glow);
+}
+
+/* ===== 2) 玻璃态左侧菜单 (220px 满高) ===== */
+.ry-sider {
+  position: fixed;
+  top: 60px; left: 0; bottom: 0;
+  width: 220px;
+  z-index: 90;
+  background: var(--glass-side);
+  -webkit-backdrop-filter: blur(var(--blur-side)) saturate(140%);
+  backdrop-filter: blur(var(--blur-side)) saturate(140%);
+  border-right: var(--glass-border-soft);
+  box-shadow: var(--glass-shadow-side);
+}
+/* 侧栏内菜单项选中态: 印章红左条 + 浅蓝高亮 */
+.ry-sider .ant-menu-item-selected {
+  background: rgba(230, 242, 255, 0.18) !important;
+  border-left: 3px solid var(--ry-seal);
+}
+
+/* ===== 内容区: 自适应剩余宽高, 内部可垂直滚动 ===== */
+.ry-content {
+  position: absolute;
+  top: 60px; left: 220px; right: 0; bottom: 0;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+/* ===== 3) 玻璃态卡片 ===== */
+.ry-glass-card {
+  background: var(--glass-card);
+  -webkit-backdrop-filter: blur(var(--blur-card)) saturate(180%);
+  backdrop-filter: blur(var(--blur-card)) saturate(180%);
+  border: var(--glass-border);
+  border-radius: 14px;
+  box-shadow: var(--glass-shadow), var(--glass-inner-glow);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.ry-glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 2px 4px rgba(0, 31, 63, 0.12),
+    0 16px 40px rgba(0, 31, 63, 0.18),
+    var(--glass-inner-glow);
+}
+
+/* 印章红徽标/强调 */
+.ry-seal-accent {
+  color: #fff;
+  background: var(--ry-seal);
+  box-shadow: 0 2px 8px rgba(193, 39, 45, 0.35);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+
+/* ===== 无障碍: 降低透明/动效偏好时回退为实色 ===== */
+@media (prefers-reduced-transparency: reduce) {
+  .ry-header { background: var(--glass-top-strong); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .ry-sider  { background: var(--glass-side-solid);  -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .ry-glass-card { background: var(--glass-card-strong); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ry-glass-card { transition: none; }
+}
